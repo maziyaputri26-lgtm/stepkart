@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>StepKart — Sepatu & Tas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* ============ THEME ============ */
+:root{
+  --black:#0a0a0a;
+  --ink:#141414;
+  --panel:#1b1b1b;
+  --line:#2a2a2a;
+  --paper:#f5f5f5;
+  --white:#ffffff;
+  --red:#e01a2b;
+  --red-dark:#b3121f;
+  --muted:#9a9a9a;
+  --muted-2:#6e6e6e;
+  --green:#1db954;
+  --gold:#f5b50a;
+  --shadow:0 10px 40px rgba(0,0,0,.35);
+  --display:'Bebas Neue', 'Arial Narrow', sans-serif;
+  --body:'Archivo','Segoe UI',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family:var(--body);
+  background:var(--paper);
+  color:var(--ink);
+  -webkit-font-smoothing:antialiased;
+}
+button{font-family:var(--body);cursor:pointer;border:none}
+input,select,textarea{font-family:var(--body)}
+a{color:inherit;text-decoration:none}
+.hidden{display:none !important}
+
+/* ============ AUTH SCREEN ============ */
+.auth-wrap{
+  min-height:100vh;
+  display:grid;
+  grid-template-columns:1.1fr 1fr;
+  background:var(--black);
+}
+.auth-hero{
+  position:relative;
+  background:
+    repeating-linear-gradient(0deg, rgba(255,255,255,.04) 0 1px, transparent 1px 80px),
+    repeating-linear-gradient(90deg, rgba(255,255,255,.04) 0 1px, transparent 1px 80px),
+    radial-gradient(120% 120% at 20% 10%, #222 0%, #050505 70%);
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:40px;
+}
+.auth-hero::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,transparent 60%,rgba(224,26,43,.18));
+}
+.hero-inner{position:relative;z-index:2;text-align:center}
+.hero-mark{display:flex;align-items:center;gap:14px;justify-content:center;margin-bottom:30px}
+.hero-mark .glyph{width:54px;height:54px;background:var(--red);display:grid;place-items:center;transform:skewX(-8deg)}
+.hero-mark .glyph span{font-family:var(--display);font-size:36px;color:#fff;transform:skewX(8deg)}
+.hero-mark b{font-family:var(--display);font-size:46px;letter-spacing:1px;color:#fff}
+.hero-big{
+  font-family:var(--display);
+  font-size:clamp(48px,9vw,128px);
+  line-height:.86;
+  color:transparent;
+  -webkit-text-stroke:2px rgba(255,255,255,.85);
+  text-stroke:2px rgba(255,255,255,.85);
+  letter-spacing:2px;
+}
+.hero-big .fill{color:var(--red);-webkit-text-stroke:2px var(--red)}
+.hero-sub{color:var(--muted);margin-top:24px;letter-spacing:4px;font-size:13px;font-weight:700;text-transform:uppercase}
+.hero-badges{display:flex;gap:10px;justify-content:center;margin-top:26px;flex-wrap:wrap}
+.hero-badges span{border:1px solid var(--line);color:#bdbdbd;padding:7px 14px;font-size:11px;letter-spacing:2px;text-transform:uppercase}
+
+.auth-panel{
+  background:var(--white);
+  display:flex;flex-direction:column;justify-content:center;
+  padding:48px clamp(28px,5vw,76px);
+}
+.auth-tabs{display:flex;gap:0;margin-bottom:30px;border-bottom:2px solid #eee}
+.auth-tabs button{
+  background:none;padding:12px 4px;margin-right:28px;font-weight:800;font-size:14px;
+  letter-spacing:1px;text-transform:uppercase;color:#bbb;border-bottom:3px solid transparent;
+  transform:translateY(2px)
+}
+.auth-tabs button.active{color:var(--black);border-bottom-color:var(--red)}
+.auth-panel h2{font-family:var(--display);font-size:42px;letter-spacing:1px;margin-bottom:4px}
+.auth-panel p.lead{color:var(--muted-2);margin-bottom:26px;font-size:14px}
+.field{margin-bottom:16px}
+.field label{display:block;font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:#777;margin-bottom:7px}
+.field input,.field select,.field textarea{
+  width:100%;padding:13px 14px;border:1.5px solid #e2e2e2;background:#fafafa;font-size:15px;outline:none;transition:.15s
+}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--black);background:#fff}
+.role-pick{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.role-pick label{
+  border:1.5px solid #e2e2e2;padding:14px;cursor:pointer;text-align:center;font-weight:700;
+  display:flex;flex-direction:column;align-items:center;gap:6px;transition:.15s
+}
+.role-pick label .emo{font-size:24px}
+.role-pick input{display:none}
+.role-pick input:checked + label,.role-pick label.sel{border-color:var(--red);background:#fff5f5;color:var(--red)}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  background:var(--black);color:#fff;padding:14px 22px;font-weight:800;letter-spacing:1px;
+  text-transform:uppercase;font-size:14px;transition:.15s;width:100%
+}
+.btn:hover{background:var(--red)}
+.btn.red{background:var(--red)} .btn.red:hover{background:var(--red-dark)}
+.btn.ghost{background:#fff;color:var(--black);border:1.5px solid var(--black);width:auto}
+.btn.ghost:hover{background:var(--black);color:#fff}
+.btn.sm{padding:9px 14px;font-size:12px;width:auto}
+.btn.green{background:var(--green)} .btn.green:hover{background:#169c46}
+.err{color:var(--red);font-size:13px;font-weight:600;margin-top:6px;min-height:18px}
+.demo-box{margin-top:22px;background:#0f0f0f;color:#ddd;padding:16px;border-left:3px solid var(--red)}
+.demo-box b{color:#fff;font-size:12px;letter-spacing:1px;text-transform:uppercase;display:block;margin-bottom:8px}
+.demo-box .row{display:flex;justify-content:space-between;font-size:12.5px;padding:4px 0;border-bottom:1px dashed #333;cursor:pointer}
+.demo-box .row:hover{color:#fff}
+.demo-box .row:last-child{border-bottom:none}
+.demo-box code{color:var(--gold);font-family:monospace}
+
+/* ============ APP SHELL ============ */
+.topbar{background:var(--black);color:#fff;font-size:12px;letter-spacing:.5px}
+.topbar .in{max-width:1240px;margin:0 auto;padding:8px 20px;display:flex;justify-content:space-between;align-items:center}
+.topbar .promo{display:flex;align-items:center;gap:8px;font-weight:700}
+.topbar .promo b{color:#fff}
+.topbar .right{display:flex;gap:20px;align-items:center;color:var(--muted)}
+.topbar .right span{cursor:default}
+header.nav{background:#fff;border-bottom:1px solid #ececec;position:sticky;top:0;z-index:50}
+.nav .in{max-width:1240px;margin:0 auto;padding:16px 20px;display:flex;align-items:center;gap:24px}
+.brand{display:flex;align-items:center;gap:10px;cursor:pointer}
+.brand .glyph{width:38px;height:38px;background:var(--red);display:grid;place-items:center;transform:skewX(-8deg)}
+.brand .glyph span{font-family:var(--display);font-size:26px;color:#fff;transform:skewX(8deg)}
+.brand b{font-family:var(--display);font-size:30px;letter-spacing:1px}
+.search{flex:1;max-width:560px;display:flex}
+.search input{flex:1;border:1.5px solid #e2e2e2;border-right:none;padding:12px 16px;font-size:15px;outline:none}
+.search input:focus{border-color:var(--black)}
+.search button{background:var(--black);color:#fff;width:54px;display:grid;place-items:center;font-size:18px}
+.search button:hover{background:var(--red)}
+.nav-actions{display:flex;align-items:center;gap:8px;margin-left:auto}
+.icon-btn{position:relative;width:42px;height:42px;border-radius:50%;background:#f2f2f2;display:grid;place-items:center;font-size:18px}
+.icon-btn:hover{background:var(--black);color:#fff}
+.icon-btn .badge{position:absolute;top:-3px;right:-3px;background:var(--red);color:#fff;font-size:10px;font-weight:800;min-width:18px;height:18px;border-radius:9px;display:grid;place-items:center;padding:0 4px}
+.user-chip{display:flex;align-items:center;gap:10px;padding:6px 8px 6px 6px;border:1.5px solid #eee;border-radius:40px;cursor:pointer}
+.user-chip:hover{border-color:var(--black)}
+.avatar{width:34px;height:34px;border-radius:50%;background:var(--black);color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px}
+.user-chip .who{line-height:1.1}
+.user-chip .who b{font-size:13px}
+.user-chip .who small{font-size:10px;color:var(--muted-2);text-transform:uppercase;letter-spacing:.5px;font-weight:700}
+
+.menubar{background:#fff;border-bottom:1px solid #ececec}
+.menubar .in{max-width:1240px;margin:0 auto;padding:0 20px;display:flex;gap:30px}
+.menubar a{padding:14px 0;font-weight:800;font-size:13.5px;letter-spacing:.5px;text-transform:uppercase;color:#333;border-bottom:3px solid transparent;cursor:pointer}
+.menubar a:hover{color:var(--red)}
+.menubar a.active{color:var(--black);border-bottom-color:var(--red)}
+.menubar a.sale{color:var(--red)}
+
+main{max-width:1240px;margin:0 auto;padding:0 20px 80px}
+
+/* ============ BANNER ============ */
+.banner{
+  position:relative;height:230px;margin:0 -20px 28px;overflow:hidden;
+  background:
+    repeating-linear-gradient(0deg, rgba(255,255,255,.05) 0 1px, transparent 1px 56px),
+    repeating-linear-gradient(90deg, rgba(255,255,255,.05) 0 1px, transparent 1px 56px),
+    radial-gradient(120% 160% at 70% 0%, #2a2a2a 0%, #060606 70%);
+  display:grid;place-items:center;
+}
+.banner h1{
+  font-family:var(--display);font-size:clamp(44px,8vw,104px);letter-spacing:3px;
+  color:transparent;-webkit-text-stroke:2px #fff;text-stroke:2px #fff;text-align:center;line-height:.9
+}
+.banner.tas{background:
+    repeating-linear-gradient(0deg, rgba(255,255,255,.05) 0 1px, transparent 1px 56px),
+    repeating-linear-gradient(90deg, rgba(255,255,255,.05) 0 1px, transparent 1px 56px),
+    radial-gradient(120% 160% at 30% 0%, #3a2a10 0%, #060606 70%);}
+
+/* ============ CATALOG ============ */
+.crumbs{font-size:12.5px;color:var(--muted-2);margin:18px 0 6px;letter-spacing:.5px}
+.crumbs b{color:#000}
+.cat-head{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:14px;margin-bottom:22px}
+.cat-head h2{font-family:var(--display);font-size:46px;letter-spacing:1px;line-height:1}
+.cat-head .count{color:var(--muted-2);font-size:13px;font-weight:600}
+.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:24px}
+.chip{padding:9px 16px;border:1.5px solid #e2e2e2;background:#fff;font-weight:700;font-size:13px;letter-spacing:.4px;text-transform:uppercase;cursor:pointer}
+.chip:hover{border-color:#000}
+.chip.active{background:#000;color:#fff;border-color:#000}
+.toolbar select{padding:9px 14px;border:1.5px solid #e2e2e2;background:#fff;font-weight:700;font-size:13px;cursor:pointer;margin-left:auto}
+
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.card{background:#fff;border:1px solid #eee;position:relative;display:flex;flex-direction:column;transition:.18s}
+.card:hover{box-shadow:0 14px 34px rgba(0,0,0,.12);transform:translateY(-3px)}
+.card .thumb{aspect-ratio:1/1;position:relative;display:grid;place-items:center;overflow:hidden}
+.card .thumb .emo{font-size:88px;filter:drop-shadow(0 12px 14px rgba(0,0,0,.25))}
+.card .thumb .brandwm{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);font-family:var(--display);font-size:34px;color:rgba(255,255,255,.18);letter-spacing:2px;white-space:nowrap}
+.tag{position:absolute;top:10px;left:10px;background:var(--red);color:#fff;font-size:10px;font-weight:800;letter-spacing:1px;padding:5px 9px;text-transform:uppercase;z-index:2}
+.tag.new{background:#000}
+.fav{position:absolute;top:8px;right:8px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.9);display:grid;place-items:center;z-index:2;font-size:15px}
+.fav:hover{background:#fff}
+.fav.on{color:var(--red)}
+.card .body{padding:14px 14px 16px;display:flex;flex-direction:column;gap:4px;flex:1}
+.card .body .brandline{font-size:11px;color:var(--muted-2);font-weight:800;letter-spacing:1px;text-transform:uppercase}
+.card .body h3{font-size:15px;font-weight:700;line-height:1.25;min-height:38px}
+.card .body .seller{font-size:11.5px;color:#999}
+.card .price-row{display:flex;align-items:center;gap:8px;margin-top:6px}
+.card .price{font-weight:900;font-size:18px}
+.card .old{color:#bbb;text-decoration:line-through;font-size:13px}
+.card .stock{font-size:11px;color:var(--muted-2);margin-top:2px}
+.card .add{margin:0 14px 14px;background:#000;color:#fff;padding:11px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;font-size:12.5px;display:flex;align-items:center;justify-content:center;gap:7px}
+.card .add:hover{background:var(--red)}
+.card .add:disabled{background:#ccc;cursor:not-allowed}
+.empty{padding:70px 20px;text-align:center;color:var(--muted-2)}
+.empty .emo{font-size:60px;opacity:.4}
+
+/* ============ DRAWER (CART) ============ */
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:90;opacity:0;pointer-events:none;transition:.2s}
+.scrim.show{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;width:min(420px,100%);height:100%;background:#fff;z-index:100;transform:translateX(100%);transition:.25s;display:flex;flex-direction:column}
+.drawer.show{transform:none}
+.drawer .dh{padding:20px;border-bottom:1px solid #eee;display:flex;justify-content:space-between;align-items:center}
+.drawer .dh h3{font-family:var(--display);font-size:30px;letter-spacing:1px}
+.drawer .dh button{background:none;font-size:24px;color:#888}
+.drawer .items{flex:1;overflow:auto;padding:8px 20px}
+.citem{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid #f0f0f0}
+.citem .ic{width:64px;height:64px;background:#111;display:grid;place-items:center;font-size:30px;flex-shrink:0}
+.citem .meta{flex:1}
+.citem .meta b{font-size:14px;display:block}
+.citem .meta small{color:#999;font-size:11.5px}
+.qty{display:flex;align-items:center;gap:0;border:1.5px solid #e2e2e2;width:fit-content;margin-top:6px}
+.qty button{width:28px;height:28px;background:#fff;font-size:16px;font-weight:800}
+.qty button:hover{background:#000;color:#fff}
+.qty span{width:34px;text-align:center;font-weight:700;font-size:14px}
+.citem .rm{background:none;color:#c00;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;align-self:flex-start;margin-top:6px}
+.citem .lp{font-weight:900;font-size:14px;white-space:nowrap}
+.drawer .foot{padding:20px;border-top:2px solid #000;background:#fafafa}
+.foot .line{display:flex;justify-content:space-between;font-size:13px;color:#555;margin-bottom:6px}
+.foot .total{display:flex;justify-content:space-between;font-size:18px;font-weight:900;margin:10px 0 16px}
+
+/* ============ MODAL ============ */
+.modal{position:fixed;inset:0;z-index:120;display:none;place-items:center;padding:20px}
+.modal.show{display:grid}
+.modal .mc{background:#fff;width:min(560px,100%);max-height:90vh;overflow:auto;box-shadow:var(--shadow)}
+.mc .mh{padding:20px 24px;border-bottom:1px solid #eee;display:flex;justify-content:space-between;align-items:center}
+.mc .mh h3{font-family:var(--display);font-size:30px;letter-spacing:1px}
+.mc .mh button{background:none;font-size:24px;color:#999}
+.mc .mb{padding:24px}
+.mc .mf{padding:16px 24px;border-top:1px solid #eee;display:flex;gap:10px;justify-content:flex-end}
+
+/* ============ DASHBOARD ============ */
+.page-title{font-family:var(--display);font-size:48px;letter-spacing:1px;margin:26px 0 4px}
+.page-sub{color:var(--muted-2);margin-bottom:26px;font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:30px}
+.stat{background:#fff;border:1px solid #eee;padding:20px;position:relative;overflow:hidden}
+.stat::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--red)}
+.stat .lbl{font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--muted-2)}
+.stat .val{font-family:var(--display);font-size:40px;letter-spacing:1px;margin-top:6px;line-height:1}
+.stat .sub{font-size:12px;color:#999;margin-top:4px}
+.stat.dark{background:#0f0f0f;color:#fff}
+.stat.dark::before{background:var(--gold)}
+.stat.dark .lbl{color:#888}
+
+.panel{background:#fff;border:1px solid #eee;margin-bottom:24px}
+.panel .ph{padding:18px 22px;border-bottom:1px solid #eee;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.panel .ph h3{font-family:var(--display);font-size:26px;letter-spacing:1px}
+.panel .pb{padding:6px 0}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--muted-2);padding:12px 22px;border-bottom:1px solid #eee}
+td{padding:14px 22px;border-bottom:1px solid #f3f3f3;font-size:14px;vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#fafafa}
+.tprod{display:flex;align-items:center;gap:12px}
+.tprod .ic{width:42px;height:42px;background:#111;display:grid;place-items:center;font-size:22px;flex-shrink:0}
+.pill{display:inline-block;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:800;letter-spacing:.5px;text-transform:uppercase}
+.pill.gray{background:#eee;color:#555}
+.pill.blue{background:#e3f0ff;color:#1565c0}
+.pill.orange{background:#fff1de;color:#c47600}
+.pill.green{background:#e3f9ec;color:#178a45}
+.pill.red{background:#ffe3e6;color:var(--red)}
+.pill.gold{background:#fff6da;color:#a17b00}
+.t-actions{display:flex;gap:6px}
+.t-actions button{background:#f2f2f2;padding:7px 11px;font-size:12px;font-weight:700;border-radius:4px}
+.t-actions button:hover{background:#000;color:#fff}
+.t-actions button.danger:hover{background:var(--red)}
+
+/* wallet */
+.wallet-card{background:linear-gradient(120deg,#0f0f0f,#2a2a2a);color:#fff;padding:28px;position:relative;overflow:hidden;border-radius:14px;max-width:420px}
+.wallet-card::after{content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;background:var(--red);border-radius:50%;opacity:.35;filter:blur(6px)}
+.wallet-card .wt{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#bbb;position:relative;z-index:2}
+.wallet-card .amt{font-family:var(--display);font-size:54px;letter-spacing:1px;margin:8px 0 18px;position:relative;z-index:2}
+.wallet-card .row{display:flex;gap:10px;position:relative;z-index:2}
+.ledger{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:1px solid #f1f1f1}
+.ledger .li{display:flex;gap:12px;align-items:center}
+.ledger .ic{width:40px;height:40px;border-radius:50%;background:#f2f2f2;display:grid;place-items:center;font-size:17px}
+.ledger b{font-size:14px}
+.ledger small{color:#999;font-size:11.5px}
+.ledger .amt{font-weight:900;font-size:14px}
+.ledger .amt.in{color:var(--green)} .ledger .amt.out{color:var(--red)}
+
+/* order */
+.order{border:1px solid #eee;margin:14px 22px;padding:16px;border-radius:8px}
+.order .oh{display:flex;justify-content:space-between;align-items:center;border-bottom:1px dashed #e2e2e2;padding-bottom:10px;margin-bottom:10px;flex-wrap:wrap;gap:8px}
+.order .oh small{color:#999;font-size:12px}
+.order .oitem{display:flex;align-items:center;gap:10px;font-size:13.5px;padding:4px 0}
+.order .oitem .ic{width:34px;height:34px;background:#111;display:grid;place-items:center;font-size:18px}
+.order .ototal{text-align:right;font-weight:900;margin-top:8px}
+
+/* toast */
+.toasts{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:200;display:flex;flex-direction:column;gap:10px;align-items:center}
+.toast{background:#0f0f0f;color:#fff;padding:13px 20px;border-left:4px solid var(--green);font-size:14px;font-weight:600;box-shadow:var(--shadow);min-width:240px;animation:tin .25s ease}
+.toast.err{border-color:var(--red)}
+.toast.info{border-color:var(--gold)}
+@keyframes tin{from{opacity:0;transform:translateY(12px)}to{opacity:1}}
+
+.chatfab{position:fixed;right:22px;bottom:22px;width:58px;height:58px;border-radius:50%;background:#000;color:#fff;display:grid;place-items:center;font-size:24px;box-shadow:var(--shadow);z-index:60}
+.chatfab:hover{background:var(--red)}
+
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.section-gap{height:10px}
+.muted{color:var(--muted-2)}
+.right{text-align:right}
+.nowrap{white-space:nowrap}
+.flexbtns{display:flex;gap:10px;flex-wrap:wrap}
+
+/* responsive */
+@media(max-width:1000px){
+  .grid{grid-template-columns:repeat(3,1fr)}
+  .stats{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:780px){
+  .auth-wrap{grid-template-columns:1fr}
+  .auth-hero{min-height:230px}
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .search{display:none}
+  .menubar .in{overflow:auto}
+  .topbar .right{display:none}
+  .grid2{grid-template-columns:1fr}
+  main .banner{margin-left:-20px;margin-right:-20px}
+}
+@media(max-width:480px){
+  .grid{grid-template-columns:1fr 1fr;gap:12px}
+  .card .thumb .emo{font-size:64px}
+  .page-title,.cat-head h2{font-size:36px}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ AUTH SCREEN ============ -->
+<div id="auth" class="auth-wrap">
+  <div class="auth-hero">
+    <div class="hero-inner">
+      <div class="hero-mark">
+        <div class="glyph"><span>S</span></div>
+        <b>STEPKART</b>
+      </div>
+      <div class="hero-big">STEP<br><span class="fill">UP</span><br>YOUR<br>GAME</div>
+      <div class="hero-sub">Sepatu · Tas · StepPay</div>
+      <div class="hero-badges">
+        <span>Gratis Ongkir</span><span>StepPay Wallet</span><span>100% Original</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="auth-panel">
+    <div class="auth-tabs">
+      <button id="tabLogin" class="active" data-action="authTab" data-tab="login">Masuk</button>
+      <button id="tabReg" data-action="authTab" data-tab="reg">Daftar</button>
+    </div>
+
+    <!-- LOGIN -->
+    <div id="loginForm">
+      <h2>Selamat Datang</h2>
+      <p class="lead">Masuk untuk mulai belanja, berjualan, atau mengelola StepKart.</p>
+      <div class="field"><label>Email</label><input id="liEmail" type="email" placeholder="email@stepkart.id" /></div>
+      <div class="field"><label>Kata Sandi</label><input id="liPass" type="password" placeholder="••••••••" /></div>
+      <div class="err" id="liErr"></div>
+      <button class="btn" data-action="login">Masuk &nbsp;➜</button>
+
+      <div class="demo-box">
+        <b>🔑 Akun Demo (klik untuk isi otomatis)</b>
+        <div class="row" data-action="fill" data-em="buyer@stepkart.id" data-pw="buyer123"><span>👤 Buyer</span><code>buyer@stepkart.id / buyer123</code></div>
+        <div class="row" data-action="fill" data-em="seller@stepkart.id" data-pw="seller123"><span>🏪 Seller</span><code>seller@stepkart.id / seller123</code></div>
+        <div class="row" data-action="fill" data-em="admin@stepkart.id" data-pw="admin123"><span>🛡️ Admin</span><code>admin@stepkart.id / admin123</code></div>
+      </div>
+    </div>
+
+    <!-- REGISTER -->
+    <div id="regForm" class="hidden">
+      <h2>Buat Akun</h2>
+      <p class="lead">Gabung sebagai pembeli atau buka tokomu sendiri.</p>
+      <div class="field"><label>Nama Lengkap</label><input id="rgName" placeholder="Nama kamu" /></div>
+      <div class="field"><label>Email</label><input id="rgEmail" type="email" placeholder="email@contoh.com" /></div>
+      <div class="field"><label>Kata Sandi</label><input id="rgPass" type="password" placeholder="Minimal 4 karakter" /></div>
+      <div class="field">
+        <label>Daftar sebagai</label>
+        <div class="role-pick">
+          <input type="radio" name="rrole" id="rBuyer" value="buyer" checked><label for="rBuyer" class="sel"><span class="emo">👤</span>Pembeli</label>
+          <input type="radio" name="rrole" id="rSeller" value="seller"><label for="rSeller"><span class="emo">🏪</span>Penjual</label>
+        </div>
+      </div>
+      <div class="field" id="shopField" style="display:none"><label>Nama Toko</label><input id="rgShop" placeholder="Mis. Urban Kicks" /></div>
+      <div class="err" id="rgErr"></div>
+      <button class="btn red" data-action="register">Daftar Sekarang</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ APP ============ -->
+<div id="app" class="hidden">
+  <div class="topbar">
+    <div class="in">
+      <div class="promo">🚚 <b>Gratis Ongkir se-Indonesia!</b> &nbsp;•&nbsp; Bayar pakai StepPay 🪙</div>
+      <div class="right">
+        <span>Lokasi Toko</span><span>Lacak Pesanan</span><span>Bantuan</span><span>🇮🇩 INDONESIA</span>
+      </div>
+    </div>
+  </div>
+
+  <header class="nav">
+    <div class="in">
+      <div class="brand" data-action="goHome">
+        <div class="glyph"><span>S</span></div><b>STEPKART</b>
+      </div>
+      <div class="search">
+        <input id="searchInput" placeholder="Cari produk..." />
+        <button data-action="doSearch">🔍</button>
+      </div>
+      <div class="nav-actions" id="navActions"></div>
+    </div>
+  </header>
+
+  <div class="menubar"><div class="in" id="menubar"></div></div>
+
+  <main id="view"></main>
+</div>
+
+<!-- cart drawer -->
+<div class="scrim" id="scrim" data-action="closeCart"></div>
+<div class="drawer" id="cartDrawer">
+  <div class="dh"><h3>Keranjang</h3><button data-action="closeCart">✕</button></div>
+  <div class="items" id="cartItems"></div>
+  <div class="foot" id="cartFoot"></div>
+</div>
+
+<!-- modal -->
+<div class="modal" id="modal">
+  <div class="mc">
+    <div class="mh"><h3 id="modalTitle">Modal</h3><button data-action="closeModal">✕</button></div>
+    <div class="mb" id="modalBody"></div>
+    <div class="mf" id="modalFoot"></div>
+  </div>
+</div>
+
+<div class="chatfab" title="Bantuan" data-action="chat">💬</div>
+<div class="toasts" id="toasts"></div>
+
+<script>
+/* =========================================================
+   STEPKART — data layer (localStorage) + app logic
+   ========================================================= */
+const DB = {
+  k:{u:'sk_users',p:'sk_products',o:'sk_orders',t:'sk_tx',s:'sk_session',c:'sk_carts',f:'sk_favs'},
+  get(key,def){ try{return JSON.parse(localStorage.getItem(key)) ?? def}catch(e){return def} },
+  set(key,val){ localStorage.setItem(key,JSON.stringify(val)) },
+};
+const uid = p => p+Math.random().toString(36).slice(2,8)+Date.now().toString(36).slice(-3);
+const rp  = n => 'Rp'+Number(n||0).toLocaleString('id-ID');
+const now = () => new Date().toISOString();
+const fmtDate = s => new Date(s).toLocaleString('id-ID',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
+
+/* ---------- SEED DEMO DATA ---------- */
+function seed(){
+  if(DB.get(DB.k.u)) return;
+  const users=[
+    {id:'u_admin', name:'Admin StepKart', email:'admin@stepkart.id', pass:'admin123', role:'admin', balance:0, shop:null, joined:now()},
+    {id:'u_seller1', name:'Rizky Pratama', email:'seller@stepkart.id', pass:'seller123', role:'seller', balance:7850000, shop:'Urban Kicks', joined:now()},
+    {id:'u_seller2', name:'Bag Society', email:'bag@stepkart.id', pass:'seller123', role:'seller', balance:4200000, shop:'Bag Society', joined:now()},
+    {id:'u_buyer', name:'Andi Wijaya', email:'buyer@stepkart.id', pass:'buyer123', role:'buyer', balance:5000000, shop:null, joined:now()},
+  ];
+  const P=(o)=>({id:uid('p_'),sellerId:o.s,name:o.n,brand:o.b,category:o.cat,price:o.p,old:o.old||0,stock:o.k,emo:o.cat==='Sepatu'?'👟':'👜',desc:o.d||'Produk original bergaransi resmi StepKart.',badge:o.badge||'',created:now()});
+  const products=[
+    P({s:'u_seller1',n:'Air Strike Low "Triple Black"',b:'Nike',cat:'Sepatu',p:1899000,old:2199000,k:14,badge:'SALE',d:'Sneaker low-top dengan cushioning responsif untuk kenyamanan harian.'}),
+    P({s:'u_seller1',n:'RunBoost Ultra 2.0',b:'Adidas',cat:'Sepatu',p:2350000,k:8,badge:'NEW',d:'Sepatu lari dengan teknologi boost, ringan & empuk.'}),
+    P({s:'u_seller1',n:'Classic Court Retro',b:'Puma',cat:'Sepatu',p:1299000,k:0,d:'Sneaker retro kulit premium, cocok untuk gaya kasual.'}),
+    P({s:'u_seller1',n:'Skate Pro Suede',b:'Vans',cat:'Sepatu',p:899000,old:1099000,k:22,badge:'SALE',d:'Sepatu skate ikonik dengan sol waffle anti-slip.'}),
+    P({s:'u_seller1',n:'Chuck High Canvas',b:'Converse',cat:'Sepatu',p:759000,k:30,d:'High-top kanvas klasik yang tak lekang waktu.'}),
+    P({s:'u_seller1',n:'Air Strike Mid "Crimson"',b:'Nike',cat:'Sepatu',p:2099000,k:6,badge:'NEW',d:'Versi mid-top dengan aksen merah berani.'}),
+    P({s:'u_seller2',n:'Daily Tote Canvas',b:'Herschel',cat:'Tas',p:649000,k:18,badge:'NEW',d:'Tote bag kanvas tebal, muat laptop 14 inci.'}),
+    P({s:'u_seller2',n:'Urban Backpack 25L',b:'Eastpak',cat:'Tas',p:1150000,old:1390000,k:11,badge:'SALE',d:'Ransel tahan air dengan kompartemen laptop berpadding.'}),
+    P({s:'u_seller2',n:'Crossbody Mini Sling',b:'Bag Society',cat:'Tas',p:389000,k:25,d:'Sling bag minimalis untuk gaya sehari-hari.'}),
+    P({s:'u_seller2',n:'Leather Messenger Pro',b:'Fossil',cat:'Tas',p:1890000,k:5,badge:'NEW',d:'Tas messenger kulit asli, elegan untuk kerja.'}),
+    P({s:'u_seller2',n:'Gym Duffel 40L',b:'Under Armour',cat:'Tas',p:799000,k:0,d:'Duffel bag untuk olahraga dengan kompartemen sepatu.'}),
+    P({s:'u_seller2',n:'Travel Roller Cabin',b:'Samsonite',cat:'Tas',p:2490000,old:2990000,k:7,badge:'SALE',d:'Koper kabin ringan dengan roda 360°.'}),
+  ];
+  DB.set(DB.k.u,users); DB.set(DB.k.p,products);
+  DB.set(DB.k.o,[]); DB.set(DB.k.t,[]); DB.set(DB.k.c,{}); DB.set(DB.k.f,{});
+}
+seed();
+
+/* ---------- state ---------- */
+let S = { route:'shop', filterCat:'Semua', filterBrand:'Semua', q:'', sort:'baru' };
+
+/* ---------- accessors ---------- */
+const users    = () => DB.get(DB.k.u,[]);
+const products = () => DB.get(DB.k.p,[]);
+const orders   = () => DB.get(DB.k.o,[]);
+const txs      = () => DB.get(DB.k.t,[]);
+const carts    = () => DB.get(DB.k.c,{});
+const favs     = () => DB.get(DB.k.f,{});
+const me       = () => users().find(u=>u.id===DB.get(DB.k.s));
+const userById = id => users().find(u=>u.id===id);
+function saveUsers(arr){DB.set(DB.k.u,arr)}
+function updateUser(id,patch){const a=users().map(u=>u.id===id?{...u,...patch}:u);saveUsers(a)}
+function myCart(){const c=carts();return c[me().id]||[]}
+function setMyCart(items){const c=carts();c[me().id]=items;DB.set(DB.k.c,c)}
+function myFavs(){const f=favs();return f[me().id]||[]}
+function toggleFavId(pid){const f=favs();const arr=f[me().id]||[];f[me().id]=arr.includes(pid)?arr.filter(x=>x!==pid):[...arr,pid];DB.set(DB.k.f,f)}
+function addTx(userId,type,amount,desc){const t=txs();t.unshift({id:uid('t_'),userId,type,amount,desc,date:now()});DB.set(DB.k.t,t)}
+
+/* =========================================================
+   AUTH
+   ========================================================= */
+const $ = s => document.querySelector(s);
+function authTab(tab){
+  const login = tab==='login';
+  $('#tabLogin').classList.toggle('active',login);
+  $('#tabReg').classList.toggle('active',!login);
+  $('#loginForm').classList.toggle('hidden',!login);
+  $('#regForm').classList.toggle('hidden',login);
+}
+function fillDemo(em,pw){$('#liEmail').value=em;$('#liPass').value=pw;}
+function doLogin(){
+  const em=$('#liEmail').value.trim().toLowerCase(), pw=$('#liPass').value;
+  const u=users().find(x=>x.email.toLowerCase()===em && x.pass===pw);
+  if(!u){$('#liErr').textContent='Email atau kata sandi salah.';return;}
+  $('#liErr').textContent='';
+  DB.set(DB.k.s,u.id);
+  enterApp();
+}
+function doRegister(){
+  const name=$('#rgName').value.trim(), em=$('#rgEmail').value.trim().toLowerCase(), pw=$('#rgPass').value;
+  const role=document.querySelector('input[name=rrole]:checked').value;
+  const shop=$('#rgShop').value.trim();
+  if(!name||!em||!pw){$('#rgErr').textContent='Lengkapi semua kolom.';return;}
+  if(pw.length<4){$('#rgErr').textContent='Kata sandi minimal 4 karakter.';return;}
+  if(users().some(u=>u.email.toLowerCase()===em)){$('#rgErr').textContent='Email sudah terdaftar.';return;}
+  if(role==='seller'&&!shop){$('#rgErr').textContent='Nama toko wajib diisi untuk penjual.';return;}
+  const u={id:uid('u_'),name,email:em,pass:pw,role,balance:role==='buyer'?1000000:0,shop:role==='seller'?shop:null,joined:now()};
+  saveUsers([...users(),u]);
+  DB.set(DB.k.s,u.id);
+  toast(role==='buyer'?'Akun dibuat! Bonus saldo Rp1.000.000 🎉':'Toko berhasil dibuat! 🏪');
+  enterApp();
+}
+function logout(){ localStorage.removeItem(DB.k.s); location.reload(); }
+
+/* role select visual */
+document.addEventListener('change',e=>{
+  if(e.target.name==='rrole'){
+    document.querySelectorAll('.role-pick label').forEach(l=>l.classList.remove('sel'));
+    document.querySelector('label[for='+e.target.id+']').classList.add('sel');
+    $('#shopField').style.display = e.target.value==='seller'?'block':'none';
+  }
+});
+
+/* =========================================================
+   APP SHELL
+   ========================================================= */
+function enterApp(){
+  $('#auth').classList.add('hidden');
+  $('#app').classList.remove('hidden');
+  const u=me();
+  S.route = u.role==='admin' ? 'admin-dash' : u.role==='seller' ? 'seller-dash' : 'shop';
+  renderShell(); render();
+}
+function renderShell(){
+  const u=me();
+  // nav actions
+  let acts='';
+  if(u.role==='buyer'){
+    const c=myCart().reduce((s,i)=>s+i.qty,0);
+    acts += `<button class="icon-btn" data-action="goFavs" title="Wishlist">❤${myFavs().length?`<span class="badge">${myFavs().length}</span>`:''}</button>`;
+    acts += `<button class="icon-btn" data-action="openCart" title="Keranjang">🛒${c?`<span class="badge">${c}</span>`:''}</button>`;
+  }
+  acts += `<div class="user-chip" data-action="userMenu">
+      <div class="avatar">${u.name[0].toUpperCase()}</div>
+      <div class="who"><b>${u.name.split(' ')[0]}</b><br><small>${roleLabel(u.role)}</small></div>
+    </div>`;
+  $('#navActions').innerHTML = acts;
+
+  // menubar by role
+  const m = $('#menubar');
+  const item=(r,t,extra='')=>`<a class="${S.route===r?'active':''} ${extra}" data-action="nav" data-r="${r}">${t}</a>`;
+  if(u.role==='buyer'){
+    m.innerHTML = item('shop','New Arrivals')+item('shop-sepatu','Sepatu')+item('shop-tas','Tas')
+      +item('orders','Pesanan Saya')+item('wallet','StepPay 🪙')+item('shop-sale','Sale','sale');
+  }else if(u.role==='seller'){
+    m.innerHTML = item('seller-dash','Dashboard')+item('seller-products','Produk Saya')
+      +item('seller-orders','Pesanan Masuk')+item('seller-wallet','Pendapatan 🪙');
+  }else{
+    m.innerHTML = item('admin-dash','Dashboard')+item('admin-users','Pengguna')
+      +item('admin-products','Semua Produk')+item('admin-orders','Transaksi');
+  }
+}
+const roleLabel = r => ({buyer:'Pembeli',seller:'Penjual',admin:'Administrator'}[r]);
+
+/* =========================================================
+   ROUTER
+   ========================================================= */
+function render(){
+  const u=me(); const v=$('#view');
+  // normalize shop sub-routes
+  if(S.route==='shop'){S.filterCat='Semua';}
+  if(S.route==='shop-sepatu'){S.filterCat='Sepatu';}
+  if(S.route==='shop-tas'){S.filterCat='Tas';}
+  renderShell();
+  switch(S.route){
+    case 'shop': case 'shop-sepatu': case 'shop-tas': case 'shop-sale': v.innerHTML=viewShop(); break;
+    case 'favs': v.innerHTML=viewFavs(); break;
+    case 'orders': v.innerHTML=viewOrders(); break;
+    case 'wallet': v.innerHTML=viewWallet('buyer'); break;
+    case 'seller-dash': v.innerHTML=viewSellerDash(); break;
+    case 'seller-products': v.innerHTML=viewSellerProducts(); break;
+    case 'seller-orders': v.innerHTML=viewSellerOrders(); break;
+    case 'seller-wallet': v.innerHTML=viewWallet('seller'); break;
+    case 'admin-dash': v.innerHTML=viewAdminDash(); break;
+    case 'admin-users': v.innerHTML=viewAdminUsers(); break;
+    case 'admin-products': v.innerHTML=viewAdminProducts(); break;
+    case 'admin-orders': v.innerHTML=viewAdminOrders(); break;
+    default: v.innerHTML=viewShop();
+  }
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* =========================================================
+   BUYER VIEWS
+   ========================================================= */
+function filteredProducts(){
+  let list=products().filter(p=>p.stock>=0);
+  if(S.route==='shop-sale') list=list.filter(p=>p.old&&p.old>p.price);
+  if(S.filterCat!=='Semua') list=list.filter(p=>p.category===S.filterCat);
+  if(S.filterBrand!=='Semua') list=list.filter(p=>p.brand===S.filterBrand);
+  if(S.q){const q=S.q.toLowerCase();list=list.filter(p=>(p.name+p.brand+p.category).toLowerCase().includes(q));}
+  if(S.sort==='murah') list=[...list].sort((a,b)=>a.price-b.price);
+  if(S.sort==='mahal') list=[...list].sort((a,b)=>b.price-a.price);
+  if(S.sort==='baru')  list=[...list].sort((a,b)=>new Date(b.created)-new Date(a.created));
+  return list;
+}
+function productCard(p){
+  const fav=myFavs().includes(p.id);
+  const out=p.stock<=0;
+  const tag = p.badge==='SALE'?`<span class="tag">SALE</span>`:p.badge==='NEW'?`<span class="tag new">NEW</span>`:'';
+  return `<div class="card">
+    <div class="thumb" style="background:radial-gradient(120% 120% at 50% 0%, #2c2c2c, #0c0c0c)">
+      ${tag}
+      <button class="fav ${fav?'on':''}" data-action="fav" data-id="${p.id}">${fav?'❤':'🤍'}</button>
+      <div class="emo">${p.emo}</div>
+      <div class="brandwm">${p.brand}</div>
+    </div>
+    <div class="body">
+      <div class="brandline">${p.brand}</div>
+      <h3>${p.name}</h3>
+      <div class="seller">oleh ${shopName(p.sellerId)}</div>
+      <div class="price-row">
+        <span class="price">${rp(p.price)}</span>
+        ${p.old?`<span class="old">${rp(p.old)}</span>`:''}
+      </div>
+      <div class="stock">${out?'❌ Stok habis':'✔ Stok: '+p.stock}</div>
+    </div>
+    <button class="add" data-action="addCart" data-id="${p.id}" ${out?'disabled':''}>🛒 ${out?'Habis':'Tambah'}</button>
+  </div>`;
+}
+function shopName(sellerId){const s=userById(sellerId);return s?(s.shop||s.name):'StepKart';}
+function viewShop(){
+  const isTas = S.filterCat==='Tas';
+  const title = S.route==='shop-sale'?'Lagi Diskon':S.filterCat==='Sepatu'?"All Men's Shoes":S.filterCat==='Tas'?'All Bags & Backpacks':'New Arrivals';
+  const brands=['Semua',...new Set(products().filter(p=>S.filterCat==='Semua'||p.category===S.filterCat).map(p=>p.brand))];
+  const list=filteredProducts();
+  const catChips=['Semua','Sepatu','Tas'].map(c=>`<button class="chip ${S.filterCat===c&&S.route!=='shop-sale'?'active':''}" data-action="setcat" data-c="${c}">${c}</button>`).join('');
+  const brandChips=brands.map(b=>`<button class="chip ${S.filterBrand===b?'active':''}" data-action="setbrand" data-b="${b}">${b}</button>`).join('');
+  return `
+  <div class="banner ${isTas?'tas':''}"><h1>${title}</h1></div>
+  <div class="crumbs">Home / Kategori / <b>${title}</b></div>
+  <div class="cat-head">
+    <div><h2>${title}</h2></div>
+    <div class="count">Menampilkan <b>${list.length}</b> produk</div>
+  </div>
+  <div class="toolbar">${catChips}<span style="width:14px"></span>${brandChips}
+    <select data-action="sort">
+      <option value="baru" ${S.sort==='baru'?'selected':''}>Urutkan: Terbaru</option>
+      <option value="murah" ${S.sort==='murah'?'selected':''}>Harga: Termurah</option>
+      <option value="mahal" ${S.sort==='mahal'?'selected':''}>Harga: Termahal</option>
+    </select>
+  </div>
+  ${list.length?`<div class="grid">${list.map(productCard).join('')}</div>`
+    :`<div class="empty"><div class="emo">🔍</div><h3>Tidak ada produk</h3><p>Coba ubah filter atau kata kunci.</p></div>`}`;
+}
+function viewFavs(){
+  const list=products().filter(p=>myFavs().includes(p.id));
+  return `<h1 class="page-title">Wishlist</h1><p class="page-sub">Produk yang kamu simpan.</p>
+  ${list.length?`<div class="grid">${list.map(productCard).join('')}</div>`
+    :`<div class="empty"><div class="emo">🤍</div><h3>Wishlist kosong</h3><p>Tekan ikon hati pada produk untuk menyimpannya.</p></div>`}`;
+}
+function viewOrders(){
+  const mine=orders().filter(o=>o.buyerId===me().id).sort((a,b)=>new Date(b.date)-new Date(a.date));
+  if(!mine.length) return `<h1 class="page-title">Pesanan Saya</h1><div class="empty"><div class="emo">📦</div><h3>Belum ada pesanan</h3><p>Yuk mulai belanja!</p><div style="height:14px"></div><button class="btn ghost" data-action="nav" data-r="shop">Mulai Belanja</button></div>`;
+  return `<h1 class="page-title">Pesanan Saya</h1><p class="page-sub">Riwayat & status pesananmu.</p>
+  <div class="panel"><div class="pb">${mine.map(orderBlock).join('')}</div></div>`;
+}
+function orderBlock(o){
+  return `<div class="order">
+    <div class="oh">
+      <div><b>#${o.id.slice(-6).toUpperCase()}</b> &nbsp; ${statusPill(o.status)}<br><small>${fmtDate(o.date)}</small></div>
+      <div class="right"><small>Toko: ${shopName(o.sellerId)}</small></div>
+    </div>
+    ${o.items.map(it=>`<div class="oitem"><div class="ic">${it.emo}</div><div style="flex:1">${it.name} <span class="muted">× ${it.qty}</span></div><div class="nowrap">${rp(it.price*it.qty)}</div></div>`).join('')}
+    <div class="ototal">Total: ${rp(o.total)}</div>
+  </div>`;
+}
+function statusPill(s){
+  const map={Dibayar:'blue',Diproses:'orange',Dikirim:'gold',Selesai:'green',Dibatalkan:'red'};
+  return `<span class="pill ${map[s]||'gray'}">${s}</span>`;
+}
+
+/* =========================================================
+   CART + CHECKOUT
+   ========================================================= */
+function openCart(){renderCart();$('#scrim').classList.add('show');$('#cartDrawer').classList.add('show');}
+function closeCart(){$('#scrim').classList.remove('show');$('#cartDrawer').classList.remove('show');}
+function addCart(pid){
+  const p=products().find(x=>x.id===pid); if(!p||p.stock<=0)return;
+  const cart=myCart(); const ex=cart.find(i=>i.id===pid);
+  if(ex){ if(ex.qty<p.stock) ex.qty++; else {toast('Stok tidak cukup','err');return;} }
+  else cart.push({id:pid,qty:1});
+  setMyCart(cart); renderShell(); renderCart(); toast('Ditambahkan ke keranjang 🛒');
+}
+function changeQty(pid,d){
+  const cart=myCart(); const it=cart.find(i=>i.id===pid); if(!it)return;
+  const p=products().find(x=>x.id===pid);
+  it.qty+=d;
+  if(it.qty<=0){setMyCart(cart.filter(i=>i.id!==pid));}
+  else { if(it.qty>p.stock){it.qty=p.stock;toast('Mencapai batas stok','info');} setMyCart(cart); }
+  renderShell(); renderCart();
+}
+function removeCart(pid){ setMyCart(myCart().filter(i=>i.id!==pid)); renderShell(); renderCart(); }
+function cartDetail(){
+  return myCart().map(i=>{const p=products().find(x=>x.id===i.id);return p?{...p,qty:i.qty}:null}).filter(Boolean);
+}
+function renderCart(){
+  const items=cartDetail();
+  const box=$('#cartItems'), foot=$('#cartFoot');
+  if(!items.length){box.innerHTML=`<div class="empty"><div class="emo">🛒</div><p>Keranjang masih kosong</p></div>`;foot.innerHTML='';return;}
+  box.innerHTML=items.map(p=>`<div class="citem">
+    <div class="ic">${p.emo}</div>
+    <div class="meta"><b>${p.name}</b><small>${p.brand} · ${shopName(p.sellerId)}</small>
+      <div class="qty"><button data-action="qty" data-id="${p.id}" data-d="-1">−</button><span>${p.qty}</span><button data-action="qty" data-id="${p.id}" data-d="1">+</button></div>
+      <button class="rm" data-action="rmcart" data-id="${p.id}">Hapus</button>
+    </div>
+    <div class="lp">${rp(p.price*p.qty)}</div>
+  </div>`).join('');
+  const sub=items.reduce((s,p)=>s+p.price*p.qty,0);
+  foot.innerHTML=`
+    <div class="line"><span>Subtotal</span><span>${rp(sub)}</span></div>
+    <div class="line"><span>Ongkir</span><span style="color:var(--green);font-weight:700">GRATIS</span></div>
+    <div class="total"><span>Total</span><span>${rp(sub)}</span></div>
+    <button class="btn red" data-action="checkout">Bayar dengan StepPay 🪙</button>
+    <div style="text-align:center;margin-top:10px;font-size:12px" class="muted">Saldo StepPay: <b>${rp(me().balance)}</b></div>`;
+}
+function checkout(){
+  const items=cartDetail(); if(!items.length)return;
+  const total=items.reduce((s,p)=>s+p.price*p.qty,0);
+  const u=me();
+  if(u.balance<total){
+    closeCart();
+    openModal('Saldo Tidak Cukup',
+      `<p>Total belanja <b>${rp(total)}</b> melebihi saldo StepPay kamu (<b>${rp(u.balance)}</b>).</p>
+       <p style="margin-top:10px" class="muted">Top up dulu untuk melanjutkan pembayaran.</p>`,
+      `<button class="btn ghost" data-action="closeModal">Nanti</button>
+       <button class="btn green" data-action="goTopup">Top Up StepPay</button>`);
+    return;
+  }
+  // group items by seller -> one order per seller
+  const bySeller={};
+  items.forEach(p=>{(bySeller[p.sellerId]=bySeller[p.sellerId]||[]).push(p)});
+  const allOrders=orders(); const fee=0.05;
+  Object.entries(bySeller).forEach(([sid,its])=>{
+    const sub=its.reduce((s,p)=>s+p.price*p.qty,0);
+    allOrders.push({id:uid('o_'),buyerId:u.id,sellerId:sid,items:its.map(p=>({id:p.id,name:p.name,emo:p.emo,price:p.price,qty:p.qty})),total:sub,status:'Diproses',date:now()});
+    // pay seller (minus platform fee), admin gets fee
+    const platformFee=Math.round(sub*fee), sellerGets=sub-platformFee;
+    updateUser(sid,{balance:userById(sid).balance+sellerGets});
+    addTx(sid,'in',sellerGets,'Penjualan pesanan baru');
+    const admin=users().find(x=>x.role==='admin');
+    if(admin){updateUser(admin.id,{balance:userById(admin.id).balance+platformFee});addTx(admin.id,'in',platformFee,'Biaya layanan (5%)');}
+  });
+  DB.set(DB.k.o,allOrders);
+  // reduce stock
+  const ps=products().map(p=>{const it=items.find(i=>i.id===p.id);return it?{...p,stock:p.stock-it.qty}:p});
+  DB.set(DB.k.p,ps);
+  // charge buyer
+  updateUser(u.id,{balance:u.balance-total});
+  addTx(u.id,'out',total,'Pembayaran belanja');
+  setMyCart([]);
+  closeCart(); renderShell();
+  openModal('Pembayaran Berhasil 🎉',
+    `<div style="text-align:center;padding:10px 0"><div style="font-size:54px">✅</div>
+     <h3 style="font-family:var(--display);font-size:30px;margin:6px 0">Terima kasih!</h3>
+     <p class="muted">Pesananmu sedang diproses penjual.</p>
+     <p style="margin-top:10px">Total dibayar: <b>${rp(total)}</b></p>
+     <p class="muted" style="font-size:13px">Sisa saldo StepPay: ${rp(me().balance)}</p></div>`,
+    `<button class="btn" data-action="afterCheckout">Lihat Pesanan</button>`);
+}
+
+/* =========================================================
+   WALLET (buyer & seller)
+   ========================================================= */
+function viewWallet(kind){
+  const u=me();
+  const ledger=txs().filter(t=>t.userId===u.id);
+  const inSum=ledger.filter(t=>t.type==='in').reduce((s,t)=>s+t.amount,0);
+  const outSum=ledger.filter(t=>t.type==='out').reduce((s,t)=>s+t.amount,0);
+  return `<h1 class="page-title">StepPay Wallet</h1><p class="page-sub">${kind==='seller'?'Pendapatan dari penjualan & penarikan.':'Saldo & riwayat transaksi kamu.'}</p>
+  <div class="grid2" style="align-items:start">
+    <div>
+      <div class="wallet-card">
+        <div class="wt">Saldo StepPay</div>
+        <div class="amt">${rp(u.balance)}</div>
+        <div class="row">
+          ${kind==='seller'
+            ? `<button class="btn green sm" data-action="withdraw">Tarik Dana</button>`
+            : `<button class="btn red sm" data-action="goTopup">+ Top Up</button>`}
+        </div>
+      </div>
+      <div class="stats" style="grid-template-columns:1fr 1fr;margin-top:18px">
+        <div class="stat"><div class="lbl">Total Masuk</div><div class="val" style="color:var(--green)">${rp(inSum)}</div></div>
+        <div class="stat"><div class="lbl">Total Keluar</div><div class="val" style="color:var(--red)">${rp(outSum)}</div></div>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="ph"><h3>Riwayat Transaksi</h3></div>
+      <div class="pb" style="padding:6px 22px">
+        ${ledger.length?ledger.map(t=>`<div class="ledger">
+          <div class="li"><div class="ic">${t.type==='in'?'⬇️':'⬆️'}</div><div><b>${t.desc}</b><br><small>${fmtDate(t.date)}</small></div></div>
+          <div class="amt ${t.type}">${t.type==='in'?'+':'−'}${rp(t.amount)}</div>
+        </div>`).join(''):`<div class="empty"><div class="emo">🪙</div><p>Belum ada transaksi</p></div>`}
+      </div>
+    </div>
+  </div>`;
+}
+function goTopup(){
+  closeModal();
+  openModal('Top Up StepPay',
+    `<p class="muted" style="margin-bottom:14px">Pilih nominal top up (simulasi pembayaran).</p>
+     <div class="grid2">
+       ${[100000,250000,500000,1000000].map(n=>`<button class="btn ghost" style="width:100%" data-action="topup" data-n="${n}">${rp(n)}</button>`).join('')}
+     </div>
+     <div class="field" style="margin-top:16px"><label>Nominal lain</label><input id="topupCustom" type="number" placeholder="Mis. 750000"/></div>`,
+    `<button class="btn ghost" data-action="closeModal">Batal</button>
+     <button class="btn green" data-action="topupCustom">Top Up</button>`);
+}
+function doTopup(n){
+  if(!n||n<=0){toast('Nominal tidak valid','err');return;}
+  updateUser(me().id,{balance:me().balance+Number(n)});
+  addTx(me().id,'in',Number(n),'Top up StepPay');
+  closeModal(); renderShell(); render(); toast('Top up berhasil! +'+rp(n)+' 🪙');
+}
+function withdraw(){
+  openModal('Tarik Dana',
+    `<p>Saldo tersedia: <b>${rp(me().balance)}</b></p>
+     <div class="field" style="margin-top:12px"><label>Nominal penarikan</label><input id="wdAmt" type="number" placeholder="0"/></div>
+     <p class="muted" style="font-size:12px">Dana akan dikirim ke rekening terdaftar (simulasi).</p>`,
+    `<button class="btn ghost" data-action="closeModal">Batal</button>
+     <button class="btn" data-action="doWithdraw">Tarik</button>`);
+}
+function doWithdraw(){
+  const n=Number($('#wdAmt').value);
+  if(!n||n<=0){toast('Nominal tidak valid','err');return;}
+  if(n>me().balance){toast('Saldo tidak cukup','err');return;}
+  updateUser(me().id,{balance:me().balance-n});
+  addTx(me().id,'out',n,'Penarikan dana');
+  closeModal(); render(); toast('Penarikan berhasil −'+rp(n));
+}
+
+/* =========================================================
+   SELLER VIEWS
+   ========================================================= */
+function myProducts(){return products().filter(p=>p.sellerId===me().id)}
+function myShopOrders(){return orders().filter(o=>o.sellerId===me().id)}
+function viewSellerDash(){
+  const ps=myProducts(), os=myShopOrders();
+  const revenue=os.filter(o=>o.status!=='Dibatalkan').reduce((s,o)=>s+o.total,0);
+  const sold=os.reduce((s,o)=>s+o.items.reduce((a,i)=>a+i.qty,0),0);
+  const lowStock=ps.filter(p=>p.stock>0&&p.stock<=5).length;
+  return `<h1 class="page-title">Dashboard Toko</h1><p class="page-sub">Halo ${me().shop} 👋 — ringkasan performa tokomu.</p>
+  <div class="stats">
+    <div class="stat"><div class="lbl">Total Produk</div><div class="val">${ps.length}</div><div class="sub">${ps.filter(p=>p.stock<=0).length} habis · ${lowStock} stok menipis</div></div>
+    <div class="stat"><div class="lbl">Pesanan</div><div class="val">${os.length}</div><div class="sub">${os.filter(o=>o.status==='Diproses').length} perlu diproses</div></div>
+    <div class="stat dark"><div class="lbl">Pendapatan</div><div class="val">${rp(revenue)}</div><div class="sub">${sold} item terjual</div></div>
+    <div class="stat"><div class="lbl">Saldo StepPay</div><div class="val">${rp(me().balance)}</div><div class="sub">setelah biaya 5%</div></div>
+  </div>
+  <div class="panel">
+    <div class="ph"><h3>Pesanan Terbaru</h3><button class="btn ghost sm" data-action="nav" data-r="seller-orders">Lihat semua</button></div>
+    ${os.length?sellerOrdersTable(os.slice(0,5)):`<div class="empty"><div class="emo">📭</div><p>Belum ada pesanan masuk</p></div>`}
+  </div>
+  <div class="panel">
+    <div class="ph"><h3>Produk Stok Menipis</h3><button class="btn red sm" data-action="addProduct">+ Tambah Produk</button></div>
+    ${ps.filter(p=>p.stock<=5).length?productTable(ps.filter(p=>p.stock<=5)):`<div class="empty" style="padding:30px"><p>Semua stok aman ✔</p></div>`}
+  </div>`;
+}
+function viewSellerProducts(){
+  const ps=myProducts();
+  return `<div class="cat-head" style="margin-top:26px"><div><h2 style="font-size:48px">Produk Saya</h2><div class="count">${ps.length} produk di ${me().shop}</div></div>
+    <button class="btn red sm" data-action="addProduct">+ Tambah Produk</button></div>
+  <div class="panel">${ps.length?productTable(ps):`<div class="empty"><div class="emo">📦</div><h3>Belum ada produk</h3><p>Tambahkan produk pertamamu.</p></div>`}</div>`;
+}
+function productTable(ps){
+  return `<table><thead><tr><th>Produk</th><th>Kategori</th><th>Harga</th><th>Stok</th><th>Status</th><th class="right">Aksi</th></tr></thead><tbody>
+  ${ps.map(p=>`<tr>
+    <td><div class="tprod"><div class="ic">${p.emo}</div><div><b>${p.name}</b><br><small class="muted">${p.brand}</small></div></div></td>
+    <td>${p.category}</td>
+    <td><b>${rp(p.price)}</b>${p.old?`<br><small class="muted" style="text-decoration:line-through">${rp(p.old)}</small>`:''}</td>
+    <td>${p.stock}</td>
+    <td>${p.stock>0?`<span class="pill green">Aktif</span>`:`<span class="pill red">Habis</span>`}</td>
+    <td class="right"><div class="t-actions" style="justify-content:flex-end">
+      <button data-action="editProduct" data-id="${p.id}">✏️ Edit</button>
+      <button class="danger" data-action="delProduct" data-id="${p.id}">🗑️ Hapus</button>
+    </div></td>
+  </tr>`).join('')}</tbody></table>`;
+}
+function viewSellerOrders(){
+  const os=myShopOrders().sort((a,b)=>new Date(b.date)-new Date(a.date));
+  return `<h1 class="page-title">Pesanan Masuk</h1><p class="page-sub">Kelola & perbarui status pesanan.</p>
+  <div class="panel">${os.length?sellerOrdersTable(os):`<div class="empty"><div class="emo">📭</div><h3>Belum ada pesanan</h3></div>`}</div>`;
+}
+function sellerOrdersTable(os){
+  return `<table><thead><tr><th>Order</th><th>Pembeli</th><th>Item</th><th>Total</th><th>Status</th><th class="right">Aksi</th></tr></thead><tbody>
+  ${os.map(o=>{
+    const buyer=userById(o.buyerId);
+    const next={Diproses:'Dikirim',Dikirim:'Selesai'}[o.status];
+    return `<tr>
+      <td><b>#${o.id.slice(-6).toUpperCase()}</b><br><small class="muted">${fmtDate(o.date)}</small></td>
+      <td>${buyer?buyer.name:'-'}</td>
+      <td>${o.items.map(i=>i.emo+' '+i.name+' ×'+i.qty).join('<br>')}</td>
+      <td><b>${rp(o.total)}</b></td>
+      <td>${statusPill(o.status)}</td>
+      <td class="right"><div class="t-actions" style="justify-content:flex-end">
+        ${next?`<button data-action="advOrder" data-id="${o.id}" data-s="${next}">→ ${next}</button>`:''}
+        ${o.status!=='Selesai'&&o.status!=='Dibatalkan'?`<button class="danger" data-action="cancelOrder" data-id="${o.id}">Batal</button>`:''}
+      </div></td>
+    </tr>`;
+  }).join('')}</tbody></table>`;
+}
+function advOrder(id,status){
+  const os=orders().map(o=>o.id===id?{...o,status}:o); DB.set(DB.k.o,os);
+  render(); toast('Status pesanan → '+status);
+}
+function cancelOrder(id){
+  const o=orders().find(x=>x.id===id); if(!o)return;
+  // refund buyer, deduct seller (and restock)
+  updateUser(o.buyerId,{balance:userById(o.buyerId).balance+o.total});
+  addTx(o.buyerId,'in',o.total,'Refund pesanan dibatalkan');
+  const fee=Math.round(o.total*0.05), sellerGot=o.total-fee;
+  updateUser(o.sellerId,{balance:Math.max(0,userById(o.sellerId).balance-sellerGot)});
+  addTx(o.sellerId,'out',sellerGot,'Pembatalan pesanan');
+  const ps=products().map(p=>{const it=o.items.find(i=>i.id===p.id);return it?{...p,stock:p.stock+it.qty}:p});
+  DB.set(DB.k.p,ps);
+  const os=orders().map(x=>x.id===id?{...x,status:'Dibatalkan'}:x); DB.set(DB.k.o,os);
+  render(); toast('Pesanan dibatalkan & dana dikembalikan','info');
+}
+
+/* product form (add/edit) */
+function productForm(p){
+  const e=p||{name:'',brand:'',category:'Sepatu',price:'',old:'',stock:'',desc:'',badge:''};
+  return `
+    <div class="field"><label>Nama Produk</label><input id="pfName" value="${e.name}" placeholder="Mis. Air Strike Low"/></div>
+    <div class="grid2">
+      <div class="field"><label>Brand</label><input id="pfBrand" value="${e.brand}" placeholder="Nike"/></div>
+      <div class="field"><label>Kategori</label><select id="pfCat">
+        <option ${e.category==='Sepatu'?'selected':''}>Sepatu</option>
+        <option ${e.category==='Tas'?'selected':''}>Tas</option></select></div>
+    </div>
+    <div class="grid2">
+      <div class="field"><label>Harga (Rp)</label><input id="pfPrice" type="number" value="${e.price}" placeholder="1000000"/></div>
+      <div class="field"><label>Harga Coret (opsional)</label><input id="pfOld" type="number" value="${e.old||''}" placeholder="1200000"/></div>
+    </div>
+    <div class="grid2">
+      <div class="field"><label>Stok</label><input id="pfStock" type="number" value="${e.stock}" placeholder="10"/></div>
+      <div class="field"><label>Label</label><select id="pfBadge">
+        <option value="" ${!e.badge?'selected':''}>Tidak ada</option>
+        <option value="NEW" ${e.badge==='NEW'?'selected':''}>NEW</option>
+        <option value="SALE" ${e.badge==='SALE'?'selected':''}>SALE</option></select></div>
+    </div>
+    <div class="field"><label>Deskripsi</label><textarea id="pfDesc" rows="3" placeholder="Deskripsi produk...">${e.desc||''}</textarea></div>`;
+}
+function addProduct(){
+  openModal('Tambah Produk',productForm(null),
+    `<button class="btn ghost" data-action="closeModal">Batal</button><button class="btn red" data-action="saveProduct" data-id="">Simpan</button>`);
+}
+function editProduct(id){
+  const p=products().find(x=>x.id===id);
+  openModal('Edit Produk',productForm(p),
+    `<button class="btn ghost" data-action="closeModal">Batal</button><button class="btn red" data-action="saveProduct" data-id="${id}">Simpan</button>`);
+}
+function saveProduct(id){
+  const name=$('#pfName').value.trim(), brand=$('#pfBrand').value.trim();
+  const category=$('#pfCat').value, price=Number($('#pfPrice').value), old=Number($('#pfOld').value)||0;
+  const stock=Number($('#pfStock').value), badge=$('#pfBadge').value, desc=$('#pfDesc').value.trim();
+  if(!name||!brand||!price||isNaN(stock)){toast('Lengkapi nama, brand, harga, stok','err');return;}
+  let ps=products();
+  if(id){
+    ps=ps.map(p=>p.id===id?{...p,name,brand,category,price,old,stock,badge,desc,emo:category==='Sepatu'?'👟':'👜'}:p);
+    toast('Produk diperbarui ✔');
+  }else{
+    ps.push({id:uid('p_'),sellerId:me().id,name,brand,category,price,old,stock,badge,desc,emo:category==='Sepatu'?'👟':'👜',created:now()});
+    toast('Produk ditambahkan 🎉');
+  }
+  DB.set(DB.k.p,ps); closeModal(); render();
+}
+function delProduct(id){
+  const p=products().find(x=>x.id===id);
+  openModal('Hapus Produk',`<p>Yakin ingin menghapus <b>${p.name}</b>? Tindakan ini tidak bisa dibatalkan.</p>`,
+    `<button class="btn ghost" data-action="closeModal">Batal</button><button class="btn red" data-action="confirmDel" data-id="${id}">Ya, Hapus</button>`);
+}
+function confirmDel(id){ DB.set(DB.k.p,products().filter(p=>p.id!==id)); closeModal(); render(); toast('Produk dihapus','info'); }
+
+/* =========================================================
+   ADMIN VIEWS
+   ========================================================= */
+function viewAdminDash(){
+  const us=users(), ps=products(), os=orders(), ts=txs();
+  const gmv=os.filter(o=>o.status!=='Dibatalkan').reduce((s,o)=>s+o.total,0);
+  const feeRev=ts.filter(t=>t.desc.includes('Biaya layanan')).reduce((s,t)=>s+t.amount,0);
+  return `<h1 class="page-title">Admin Dashboard</h1><p class="page-sub">Kontrol penuh atas marketplace StepKart.</p>
+  <div class="stats">
+    <div class="stat"><div class="lbl">Total Pengguna</div><div class="val">${us.length}</div><div class="sub">${us.filter(u=>u.role==='buyer').length} pembeli · ${us.filter(u=>u.role==='seller').length} penjual</div></div>
+    <div class="stat"><div class="lbl">Total Produk</div><div class="val">${ps.length}</div><div class="sub">${ps.filter(p=>p.stock<=0).length} stok habis</div></div>
+    <div class="stat"><div class="lbl">Total Transaksi</div><div class="val">${os.length}</div><div class="sub">${os.filter(o=>o.status==='Selesai').length} selesai</div></div>
+    <div class="stat dark"><div class="lbl">GMV / Pendapatan Platform</div><div class="val">${rp(gmv)}</div><div class="sub">Komisi 5%: ${rp(feeRev)}</div></div>
+  </div>
+  <div class="panel">
+    <div class="ph"><h3>Transaksi Terbaru</h3><button class="btn ghost sm" data-action="nav" data-r="admin-orders">Lihat semua</button></div>
+    ${os.length?adminOrdersTable(os.slice().reverse().slice(0,6)):`<div class="empty"><div class="emo">📊</div><p>Belum ada transaksi</p></div>`}
+  </div>`;
+}
+function viewAdminUsers(){
+  const us=users();
+  return `<h1 class="page-title">Manajemen Pengguna</h1><p class="page-sub">Kelola pembeli, penjual, dan admin.</p>
+  <div class="panel"><table><thead><tr><th>Pengguna</th><th>Email</th><th>Peran</th><th>Saldo</th><th>Bergabung</th><th class="right">Aksi</th></tr></thead><tbody>
+  ${us.map(u=>`<tr>
+    <td><div class="tprod"><div class="avatar">${u.name[0].toUpperCase()}</div><div><b>${u.name}</b>${u.shop?`<br><small class="muted">🏪 ${u.shop}</small>`:''}</div></div></td>
+    <td>${u.email}</td>
+    <td><span class="pill ${u.role==='admin'?'red':u.role==='seller'?'blue':'gray'}">${roleLabel(u.role)}</span></td>
+    <td><b>${rp(u.balance)}</b></td>
+    <td><small class="muted">${fmtDate(u.joined)}</small></td>
+    <td class="right"><div class="t-actions" style="justify-content:flex-end">
+      <button data-action="adminTopup" data-id="${u.id}">💰 Saldo</button>
+      ${u.role!=='admin'?`<button class="danger" data-action="adminDelUser" data-id="${u.id}">🗑️</button>`:'<span class="muted" style="font-size:12px">—</span>'}
+    </div></td>
+  </tr>`).join('')}</tbody></table></div>`;
+}
+function viewAdminProducts(){
+  const ps=products();
+  return `<h1 class="page-title">Semua Produk</h1><p class="page-sub">${ps.length} produk dari seluruh penjual.</p>
+  <div class="panel"><table><thead><tr><th>Produk</th><th>Penjual</th><th>Kategori</th><th>Harga</th><th>Stok</th><th class="right">Aksi</th></tr></thead><tbody>
+  ${ps.map(p=>`<tr>
+    <td><div class="tprod"><div class="ic">${p.emo}</div><div><b>${p.name}</b><br><small class="muted">${p.brand}</small></div></div></td>
+    <td>${shopName(p.sellerId)}</td>
+    <td>${p.category}</td>
+    <td><b>${rp(p.price)}</b></td>
+    <td>${p.stock>0?p.stock:'<span class="pill red">Habis</span>'}</td>
+    <td class="right"><div class="t-actions" style="justify-content:flex-end"><button class="danger" data-action="delProduct" data-id="${p.id}">🗑️ Hapus</button></div></td>
+  </tr>`).join('')}</tbody></table></div>`;
+}
+function viewAdminOrders(){
+  const os=orders().slice().reverse();
+  return `<h1 class="page-title">Semua Transaksi</h1><p class="page-sub">Riwayat seluruh pesanan di marketplace.</p>
+  <div class="panel">${os.length?adminOrdersTable(os):`<div class="empty"><div class="emo">📊</div><h3>Belum ada transaksi</h3></div>`}</div>`;
+}
+function adminOrdersTable(os){
+  return `<table><thead><tr><th>Order</th><th>Pembeli</th><th>Penjual</th><th>Total</th><th>Status</th><th>Tanggal</th></tr></thead><tbody>
+  ${os.map(o=>{const b=userById(o.buyerId);return `<tr>
+    <td><b>#${o.id.slice(-6).toUpperCase()}</b></td>
+    <td>${b?b.name:'-'}</td>
+    <td>${shopName(o.sellerId)}</td>
+    <td><b>${rp(o.total)}</b></td>
+    <td>${statusPill(o.status)}</td>
+    <td><small class="muted">${fmtDate(o.date)}</small></td>
+  </tr>`}).join('')}</tbody></table>`;
+}
+function adminTopup(id){
+  const u=userById(id);
+  openModal('Atur Saldo: '+u.name,
+    `<p>Saldo saat ini: <b>${rp(u.balance)}</b></p>
+     <div class="field" style="margin-top:12px"><label>Tambah saldo (Rp)</label><input id="atAmt" type="number" placeholder="500000"/></div>`,
+    `<button class="btn ghost" data-action="closeModal">Batal</button><button class="btn green" data-action="doAdminTopup" data-id="${id}">Tambah</button>`);
+}
+function doAdminTopup(id){
+  const n=Number($('#atAmt').value);
+  if(!n){toast('Nominal tidak valid','err');return;}
+  updateUser(id,{balance:userById(id).balance+n});
+  addTx(id,'in',n,'Penyesuaian saldo oleh admin');
+  closeModal(); render(); toast('Saldo diperbarui');
+}
+function adminDelUser(id){
+  const u=userById(id);
+  openModal('Hapus Pengguna',`<p>Hapus akun <b>${u.name}</b> (${u.email})? Produk & data terkait tidak dihapus otomatis.</p>`,
+    `<button class="btn ghost" data-action="closeModal">Batal</button><button class="btn red" data-action="confirmDelUser" data-id="${id}">Ya, Hapus</button>`);
+}
+function confirmDelUser(id){ saveUsers(users().filter(u=>u.id!==id)); closeModal(); render(); toast('Pengguna dihapus','info'); }
+
+/* =========================================================
+   USER MENU + MODAL + TOAST
+   ========================================================= */
+function userMenu(){
+  const u=me();
+  openModal('Akun Saya',
+    `<div style="display:flex;align-items:center;gap:14px;margin-bottom:16px">
+      <div class="avatar" style="width:54px;height:54px;font-size:22px">${u.name[0].toUpperCase()}</div>
+      <div><b style="font-size:18px">${u.name}</b><br><span class="pill ${u.role==='admin'?'red':u.role==='seller'?'blue':'gray'}">${roleLabel(u.role)}</span></div>
+    </div>
+    <div class="ledger"><div class="li"><div class="ic">📧</div><div><b>Email</b><br><small>${u.email}</small></div></div></div>
+    ${u.shop?`<div class="ledger"><div class="li"><div class="ic">🏪</div><div><b>Toko</b><br><small>${u.shop}</small></div></div></div>`:''}
+    <div class="ledger"><div class="li"><div class="ic">🪙</div><div><b>Saldo StepPay</b><br><small>${rp(u.balance)}</small></div></div></div>`,
+    `<button class="btn ghost" data-action="resetDemo">↺ Reset Data Demo</button>
+     <button class="btn red" data-action="logout">Keluar</button>`);
+}
+function resetDemo(){
+  if(confirm('Hapus SEMUA data dan kembalikan ke kondisi awal demo?')){
+    Object.values(DB.k).forEach(k=>localStorage.removeItem(k));
+    location.reload();
+  }
+}
+function openModal(title,body,foot){
+  $('#modalTitle').textContent=title; $('#modalBody').innerHTML=body; $('#modalFoot').innerHTML=foot||'';
+  $('#modal').classList.add('show');
+}
+function closeModal(){$('#modal').classList.remove('show');}
+function toast(msg,type='ok'){
+  const el=document.createElement('div');
+  el.className='toast'+(type==='err'?' err':type==='info'?' info':'');
+  el.textContent=msg; $('#toasts').appendChild(el);
+  setTimeout(()=>{el.style.opacity='0';el.style.transition='.3s';setTimeout(()=>el.remove(),300)},2400);
+}
+
+/* =========================================================
+   EVENT DELEGATION
+   ========================================================= */
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-action]'); if(!t)return;
+  const a=t.dataset, act=a.action;
+  const map={
+    authTab:()=>authTab(a.tab),
+    fill:()=>fillDemo(a.em,a.pw),
+    login:doLogin, register:doRegister, logout:logout,
+    goHome:()=>{S.route=me().role==='admin'?'admin-dash':me().role==='seller'?'seller-dash':'shop';render();},
+    nav:()=>{S.route=a.r;S.filterBrand='Semua';S.q='';render();},
+    setcat:()=>{S.route='shop';S.filterCat=a.c;S.filterBrand='Semua';render();},
+    setbrand:()=>{S.filterBrand=a.b;render();},
+    sort:()=>{}, // handled on change
+    doSearch:()=>{S.q=$('#searchInput').value.trim();S.route='shop';render();},
+    fav:()=>{toggleFavId(a.id);renderShell();render();},
+    goFavs:()=>{S.route='favs';render();},
+    addCart:()=>addCart(a.id),
+    openCart:openCart, closeCart:closeCart,
+    qty:()=>changeQty(a.id,Number(a.d)),
+    rmcart:()=>removeCart(a.id),
+    checkout:checkout,
+    afterCheckout:()=>{closeModal();S.route='orders';render();},
+    goTopup:goTopup,
+    topup:()=>doTopup(Number(a.n)),
+    topupCustom:()=>doTopup(Number($('#topupCustom').value)),
+    withdraw:withdraw, doWithdraw:doWithdraw,
+    addProduct:addProduct, editProduct:()=>editProduct(a.id), saveProduct:()=>saveProduct(a.id),
+    delProduct:()=>delProduct(a.id), confirmDel:()=>confirmDel(a.id),
+    advOrder:()=>advOrder(a.id,a.s), cancelOrder:()=>cancelOrder(a.id),
+    adminTopup:()=>adminTopup(a.id), doAdminTopup:()=>doAdminTopup(a.id),
+    adminDelUser:()=>adminDelUser(a.id), confirmDelUser:()=>confirmDelUser(a.id),
+    userMenu:userMenu, resetDemo:resetDemo,
+    closeModal:closeModal,
+    chat:()=>toast('Tim CS StepKart siap membantu! (demo) 💬','info'),
+  };
+  if(map[act]) map[act]();
+});
+document.addEventListener('change',e=>{
+  const t=e.target.closest('[data-action="sort"]'); if(t){S.sort=t.value;render();}
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Enter'){
+    if(document.activeElement===$('#liPass')||document.activeElement===$('#liEmail')) doLogin();
+    if(document.activeElement===$('#searchInput')){S.q=$('#searchInput').value.trim();S.route='shop';render();}
+  }
+  if(e.key==='Escape'){closeModal();closeCart();}
+});
+
+/* auto-login if session exists */
+if(DB.get(DB.k.s) && me()){ enterApp(); }
+</script>
+</body>
+</html>
